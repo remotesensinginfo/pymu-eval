@@ -120,6 +120,31 @@ ds = xr.Dataset(
 ndvi = eval_expr("cloud == 0 ? (nir - red) / (nir + red) : -9999", ds)
 ```
 
+## AI Agent Skill / Plugin (Gemini & Claude)
+
+This repository includes an [Agent Skills](https://agentskills.io) skill at [`skills/pymu-eval/`](skills/pymu-eval/SKILL.md) along with [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) and [`gemini-extension.json`](gemini-extension.json) manifests so Gemini and Claude coding agents know `pymu-eval`'s syntax, APIs, and NumPy/`xarray` patterns.
+
+### Gemini CLI / Antigravity
+
+```bash
+# Install as a Gemini CLI extension (includes the pymu-eval skill)
+gemini extensions install https://github.com/remotesensinginfo/pymu-eval
+# Or install just the skill
+gemini skills install https://github.com/remotesensinginfo/pymu-eval --path skills/pymu-eval
+# Or link a local checkout during development
+gemini extensions link .
+```
+
+### Claude Code
+
+```bash
+# Load a local checkout directly as a Claude Code plugin
+claude --plugin-dir /path/to/pymu-eval
+
+# Or install the skill into your project or personal ~/.claude/skills/ directory
+cp -r skills/pymu-eval ~/.claude/skills/pymu-eval
+```
+
 ## Running Tests
 
 ```bash
